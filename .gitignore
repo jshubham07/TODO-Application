@@ -1,0 +1,10 @@
+ .idea/
+ *.iml
+ out/
+
+ *.class
+ *.log
+ *.ctxt
+ .mtj.tmp/
+ # *.jar, *.war, etc. (Uncomment if needed)
+ hs_err_pid*

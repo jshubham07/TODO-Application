@@ -1,0 +1,10 @@
+com\example\todo\application\usecase\TaskUseCaseServiceTest$InMemoryTaskRepository.class
+com\example\todo\application\usecase\UserAuthenticationServiceTest$InMemoryUserRepository.class
+com\example\todo\web\controller\AuthControllerTest.class
+com\example\todo\web\controller\AuthControllerTest$LoginPayload.class
+com\example\todo\infrastructure\persistence\adapter\TaskPersistenceAdapterTest.class
+com\example\todo\application\usecase\UserAuthenticationServiceTest$FakeTokenService.class
+com\example\todo\application\usecase\UserAuthenticationServiceTest.class
+com\example\todo\web\controller\AuthControllerTest$SignupPayload.class
+com\example\todo\application\usecase\TaskUseCaseServiceTest.class
+com\example\todo\application\usecase\UserAuthenticationServiceTest$FakePasswordEncoder.class

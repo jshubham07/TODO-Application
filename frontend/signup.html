@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup | Todo Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="auth-page">
+<div class="orb orb-one"></div>
+<div class="orb orb-two"></div>
+<main class="auth-shell">
+    <section class="auth-card wide">
+        <div class="brand">
+            <span class="brand-icon"><i class="fa-solid fa-list-check"></i></span>
+            <div>
+                <p class="eyebrow">Start organized</p>
+                <h1>Create your TodoFlow account</h1>
+            </div>
+        </div>
+
+        <form id="signupForm" class="auth-form" novalidate>
+            <label for="fullName">Full name</label>
+            <div class="input-wrap">
+                <i class="fa-regular fa-user"></i>
+                <input id="fullName" name="fullName" type="text" placeholder="Shubham Jadhav" autocomplete="name" required>
+            </div>
+            <small class="field-error" data-error-for="fullName"></small>
+
+            <label for="email">Email</label>
+            <div class="input-wrap">
+                <i class="fa-regular fa-envelope"></i>
+                <input id="email" name="email" type="email" placeholder="shubham@example.com" autocomplete="email" required>
+            </div>
+            <small class="field-error" data-error-for="email"></small>
+
+            <label for="password">Password</label>
+            <div class="input-wrap">
+                <i class="fa-solid fa-lock"></i>
+                <input id="password" name="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" required>
+                <button type="button" class="ghost-icon toggle-password" data-target="password" aria-label="Show password">
+                    <i class="fa-regular fa-eye"></i>
+                </button>
+            </div>
+            <div class="strength-track"><span id="passwordStrength"></span></div>
+            <small class="field-error" data-error-for="password"></small>
+
+            <label for="confirmPassword">Confirm password</label>
+            <div class="input-wrap">
+                <i class="fa-solid fa-shield-halved"></i>
+                <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Repeat password" autocomplete="new-password" required>
+                <button type="button" class="ghost-icon toggle-password" data-target="confirmPassword" aria-label="Show password">
+                    <i class="fa-regular fa-eye"></i>
+                </button>
+            </div>
+            <small class="field-error" data-error-for="confirmPassword"></small>
+
+            <button id="signupButton" type="submit" class="primary-button">
+                <span class="button-text">Create account</span>
+                <span class="button-loader hidden"></span>
+            </button>
+            <p id="signupMessage" class="form-message"></p>
+        </form>
+
+        <p class="switch-link">Already have an account? <a href="login.html">Login</a></p>
+    </section>
+</main>
+<div id="toastContainer" class="toast-container"></div>
+<script src="js/api.js"></script>
+<script src="js/validation.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

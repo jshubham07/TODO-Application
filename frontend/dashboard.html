@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Todo Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="dashboard-page">
+<div class="background-grid"></div>
+<aside id="sidebar" class="sidebar">
+    <div class="sidebar-brand">
+        <span><i class="fa-solid fa-check-double"></i></span>
+        <strong>TodoFlow</strong>
+        <button id="closeSidebarButton" class="icon-button sidebar-close mobile-only" aria-label="Close menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+    <div class="profile-card">
+        <div class="avatar" id="userAvatar">U</div>
+        <div>
+            <p id="userName">User</p>
+            <small id="userEmail">user@example.com</small>
+        </div>
+    </div>
+    <nav class="quick-nav">
+        <button type="button" class="quick-view active" data-view="all"><i class="fa-solid fa-layer-group"></i> All tasks</button>
+        <button type="button" class="quick-view" data-view="overdue"><i class="fa-solid fa-triangle-exclamation"></i> Overdue</button>
+        <button type="button" class="quick-view" data-view="today"><i class="fa-regular fa-calendar-check"></i> Due today</button>
+        <button type="button" class="quick-view" data-view="upcoming"><i class="fa-solid fa-arrow-trend-up"></i> Upcoming</button>
+    </nav>
+    <button id="logoutButton" type="button" class="logout-button"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+</aside>
+<div id="sidebarOverlay" class="sidebar-overlay hidden"></div>
+
+<main class="dashboard-main">
+    <header class="topbar">
+        <button id="menuButton" class="icon-button mobile-only" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div>
+            <p class="eyebrow">Personal dashboard</p>
+            <h1>Today’s focus board</h1>
+        </div>
+        <button id="addTaskButton" class="primary-action"><i class="fa-solid fa-plus"></i> Add task</button>
+    </header>
+
+    <section class="stats-grid">
+        <article class="stat-card"><span><i class="fa-solid fa-list"></i></span><p>Total</p><strong id="totalTasks">0</strong></article>
+        <article class="stat-card pending"><span><i class="fa-regular fa-clock"></i></span><p>Pending</p><strong id="pendingTasks">0</strong></article>
+        <article class="stat-card progress"><span><i class="fa-solid fa-spinner"></i></span><p>In progress</p><strong id="inProgressTasks">0</strong></article>
+        <article class="stat-card completed"><span><i class="fa-solid fa-circle-check"></i></span><p>Completed</p><strong id="completedTasks">0</strong></article>
+        <article class="stat-card overdue"><span><i class="fa-solid fa-bell"></i></span><p>Overdue</p><strong id="overdueTasks">0</strong></article>
+        <article class="stat-card"><span><i class="fa-solid fa-calendar-day"></i></span><p>Due today</p><strong id="tasksDueToday">0</strong></article>
+    </section>
+
+    <section class="progress-panel">
+        <div>
+            <p>Completion progress</p>
+            <strong id="completionPercentageLabel">0%</strong>
+        </div>
+        <div class="progress-bar"><span id="completionProgress"></span></div>
+    </section>
+
+    <section class="toolbar">
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="searchInput" type="search" placeholder="Search title or description">
+            <button id="searchButton">Search</button>
+        </div>
+        <select id="statusFilter" aria-label="Status filter">
+            <option value="">All status</option>
+            <option value="PENDING">Pending</option>
+            <option value="IN_PROGRESS">In progress</option>
+            <option value="COMPLETED">Completed</option>
+        </select>
+        <select id="priorityFilter" aria-label="Priority filter">
+            <option value="">All priority</option>
+            <option value="LOW">Low</option>
+            <option value="MEDIUM">Medium</option>
+            <option value="HIGH">High</option>
+        </select>
+        <select id="sortBy" aria-label="Sort by">
+            <option value="createdAt">Created</option>
+            <option value="dueDate">Due date</option>
+            <option value="priority">Priority</option>
+            <option value="status">Status</option>
+            <option value="title">Title</option>
+        </select>
+        <select id="sortDirection" aria-label="Sort direction">
+            <option value="desc">Desc</option>
+            <option value="asc">Asc</option>
+        </select>
+        <label class="check-filter"><input id="overdueFilter" type="checkbox"> Overdue</label>
+        <button id="resetFiltersButton" class="soft-button">Reset</button>
+    </section>
+
+    <section id="loadingState" class="skeleton-list hidden">
+        <div></div><div></div><div></div>
+    </section>
+    <section id="emptyState" class="empty-state hidden">
+        <i class="fa-regular fa-face-smile"></i>
+        <h2>No tasks found</h2>
+        <p>Create a task or adjust filters to fill this board.</p>
+    </section>
+    <section id="taskList" class="task-grid"></section>
+
+    <footer class="pagination">
+        <button id="prevPageButton" class="soft-button"><i class="fa-solid fa-chevron-left"></i> Prev</button>
+        <span id="pageInfo">Page 1 of 1</span>
+        <button id="nextPageButton" class="soft-button">Next <i class="fa-solid fa-chevron-right"></i></button>
+    </footer>
+</main>
+
+<div id="taskModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+        <button id="closeTaskModal" class="modal-close" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+        <h2 id="taskModalTitle">Add task</h2>
+        <form id="taskForm" novalidate>
+            <input type="hidden" id="taskId">
+            <label for="taskTitle">Title</label>
+            <input id="taskTitle" type="text" maxlength="150" required>
+            <small class="field-error" data-error-for="taskTitle"></small>
+
+            <label for="taskDescription">Description</label>
+            <textarea id="taskDescription" maxlength="1000" rows="4"></textarea>
+
+            <div class="form-row">
+                <div>
+                    <label for="taskStatus">Status</label>
+                    <select id="taskStatus">
+                        <option value="PENDING">Pending</option>
+                        <option value="IN_PROGRESS">In progress</option>
+                        <option value="COMPLETED">Completed</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="taskPriority">Priority</label>
+                    <select id="taskPriority">
+                        <option value="LOW">Low</option>
+                        <option value="MEDIUM" selected>Medium</option>
+                        <option value="HIGH">High</option>
+                    </select>
+                </div>
+            </div>
+
+            <label for="taskDueDate">Due date</label>
+            <input id="taskDueDate" type="date">
+
+            <button id="saveTaskButton" type="submit" class="primary-action full-width">Save task</button>
+        </form>
+    </div>
+</div>
+
+<div id="deleteModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card confirm">
+        <h2>Delete this task?</h2>
+        <p>This cannot be undone.</p>
+        <div class="modal-actions">
+            <button id="cancelDeleteButton" class="soft-button">Cancel</button>
+            <button id="confirmDeleteButton" class="danger-button">Delete</button>
+        </div>
+    </div>
+</div>
+
+<div id="toastContainer" class="toast-container"></div>
+<script src="js/api.js"></script>
+<script src="js/validation.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/tasks.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
